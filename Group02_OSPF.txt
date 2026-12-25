@@ -1,0 +1,74 @@
+! ===== Group 02 - OSPF (base network 172.20.2.0/24) =====
+! Pehle RIP hataya gaya hai. Process ID 1, Area 0.
+
+! ---------- R1 ----------
+enable
+configure terminal
+no router rip
+router ospf 1
+router-id 1.1.1.1
+network 172.20.2.0 0.0.0.63 area 0
+network 172.20.2.128 0.0.0.3 area 0
+network 172.20.2.136 0.0.0.3 area 0
+
+! ---------- R2 ----------
+enable
+configure terminal
+no router rip
+router ospf 1
+router-id 2.2.2.2
+network 172.20.2.64 0.0.0.31 area 0
+network 172.20.2.96 0.0.0.15 area 0
+network 172.20.2.128 0.0.0.3 area 0
+network 172.20.2.132 0.0.0.3 area 0
+
+! ---------- R3 ----------
+enable
+configure terminal
+no router rip
+router ospf 1
+router-id 3.3.3.3
+network 172.20.2.112 0.0.0.15 area 0
+network 172.20.2.132 0.0.0.3 area 0
+network 172.20.2.136 0.0.0.3 area 0
+default-information originate
+
+
+! ===== OSPF COST CHALLENGE (R1-R3 = 30, R1-R2 = 10, R2-R3 = 10) =====
+! NOTE: R1 ke interface names apne topology ke mutabiq badlo.
+! R1 par 172.20.2.129 wala interface = R2 ki taraf, 172.20.2.137 wala = R3 ki taraf.
+! R2/R3 ke interface names screenshot se parhe gaye hain, show ip interface brief se confirm karo.
+
+! ---------- R1 ----------
+configure terminal
+interface <R1-interface-to-R2>
+ip ospf cost 10
+interface <R1-interface-to-R3>
+ip ospf cost 30
+
+! ---------- R2 ----------
+configure terminal
+interface gig0/1
+ip ospf cost 10
+interface gig0/0
+ip ospf cost 10
+
+! ---------- R3 ----------
+configure terminal
+interface gig0/0
+ip ospf cost 30
+interface gig0/1
+ip ospf cost 10
+
+
+! ===== COST CHANGE: R1-R2 = 25 (dono ends par) =====
+
+! ---------- R1 ----------
+configure terminal
+interface <R1-interface-to-R2>
+ip ospf cost 25
+
+! ---------- R2 ----------
+configure terminal
+interface gig0/1
+ip ospf cost 25

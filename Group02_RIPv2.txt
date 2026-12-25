@@ -1,0 +1,30 @@
+! ===== Group 02 - RIPv2 (base network 172.20.2.0/24) =====
+! Pehle Static stage ke routes hataye gaye hain (R3 ka ISP default rehta hai)
+
+! ---------- R1 ----------
+enable
+configure terminal
+no ip route 0.0.0.0 0.0.0.0 172.20.2.138
+router rip
+version 2
+network 172.20.0.0
+
+! ---------- R2 ----------
+enable
+configure terminal
+no ip route 0.0.0.0 0.0.0.0 172.20.2.134
+router rip
+version 2
+network 172.20.0.0
+
+! ---------- R3 ----------
+enable
+configure terminal
+no ip route 172.20.2.0 255.255.255.192 172.20.2.137
+no ip route 172.20.2.64 255.255.255.224 172.20.2.133
+no ip route 172.20.2.96 255.255.255.240 172.20.2.133
+no ip route 172.20.2.128 255.255.255.252 172.20.2.137
+router rip
+version 2
+network 172.20.0.0
+default-information originate
